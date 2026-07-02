@@ -12,7 +12,6 @@ class Tarefa {
 
 const addTarefaBtn = document.getElementById('addTarefaBtn') as HTMLButtonElement;
 addTarefaBtn.addEventListener('click', addTarefa);
-addTarefaBtn.addEventListener('click', renderizar);
 
 const lista: Tarefa[] = [];
 
@@ -26,6 +25,7 @@ function addTarefa(): void {
 
   lista.push(novaTarefa);
   console.log(lista)
+  renderizar();
 
   tituloInput.value = "";
   descricaoInput.value = "";
@@ -37,7 +37,43 @@ function renderizar(): void {
 
   lista.forEach((Tarefa) => {
     const li = document.createElement('li');
-    li.innerHTML = `${Tarefa.titulo} ${Tarefa.descricao} ${Tarefa.dataCriacao}`;    
+
+    const titulo = document.createElement('div');
+    titulo.textContent = `${Tarefa.titulo}`
+    li.appendChild(titulo);
+
+    const descricao = document.createElement('div');
+    descricao.textContent = `${Tarefa.descricao}`
+    li.appendChild(descricao);
+
+    const dataCriacao = document.createElement('div');
+    dataCriacao.textContent = `${Tarefa.dataCriacao}`
+    li.appendChild(dataCriacao);
+    
+    const editarTarefaBtn = document.createElement('button');
+    editarTarefaBtn.textContent = "Editar";
+    editarTarefaBtn.addEventListener('click', editarTarefa);
+    li.appendChild(editarTarefaBtn);
+
+    const deletarTarefaBtn = document.createElement('button');
+    deletarTarefaBtn.textContent = "Deletar";
+    deletarTarefaBtn.addEventListener('click', () => {
+      deletarTarefa(Tarefa);
+    });
+    li.appendChild(deletarTarefaBtn);
+
     listaHtml.appendChild(li);
   });
+}
+
+function editarTarefa(): void {
+
+}
+
+function deletarTarefa(tarefaADeletar: Tarefa): void {
+  const index = lista.indexOf(tarefaADeletar);
+  if (index > -1) {
+    lista.splice(index, 1);
+    renderizar();
+  }
 }
