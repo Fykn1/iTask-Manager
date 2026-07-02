@@ -12,10 +12,11 @@ class Tarefa {
 
 const addTarefaBtn = document.getElementById('addTarefaBtn') as HTMLButtonElement;
 addTarefaBtn.addEventListener('click', addTarefa);
+addTarefaBtn.addEventListener('click', renderizar);
 
 const lista: Tarefa[] = [];
 
-function addTarefa() {
+function addTarefa(): void {
   const tituloInput = document.getElementById('tituloInput') as HTMLInputElement;
   if (tituloInput.value === "") {
     return;
@@ -24,7 +25,19 @@ function addTarefa() {
   const novaTarefa = new Tarefa(tituloInput.value, descricaoInput.value);
 
   lista.push(novaTarefa);
+  console.log(lista)
 
   tituloInput.value = "";
   descricaoInput.value = "";
+}
+
+function renderizar(): void {
+  const listaHtml = document.getElementById('listaHtml') as HTMLDivElement;
+  listaHtml.innerHTML = "";
+
+  lista.forEach((Tarefa) => {
+    const li = document.createElement('li');
+    li.innerHTML = `${Tarefa.titulo} ${Tarefa.descricao} ${Tarefa.dataCriacao}`;    
+    listaHtml.appendChild(li);
+  });
 }
