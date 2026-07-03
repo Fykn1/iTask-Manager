@@ -9,16 +9,43 @@ class Tarefa {
     this.dataCriacao = new Date();
   }
 }
-
-const addTarefaBtn = document.getElementById('addTarefaBtn') as HTMLButtonElement;
-addTarefaBtn.addEventListener('click', addTarefa);
-
 const lista: Tarefa[] = [];
 
-function addTarefa(): void {
+const tarefasContainer = document.getElementById('tarefasContainer') as HTMLDivElement;
+
+const addTarefaBtn = document.getElementById('addTarefaBtn') as HTMLButtonElement;
+addTarefaBtn.addEventListener('click', popUpAddTarefa);
+
+function popUpAddTarefa(): void {
+  const popUp = document.createElement('div');
+  popUp.classList.add('popUp')
+  popUp.innerHTML = `
+    <input id="tituloInput" placeholder="Tarefa">
+    <textarea id="descricaoInput" placeholder="Descrição (opcional)"></textarea>
+    <div id="btnBox">
+      <button id="cancelarBtn">Cancelar</button>
+      <button id="salvarBtn">Salvar</button>
+    </div>`;
+  document.body.appendChild(popUp);
+
+  const salvarBtn = document.getElementById('salvarBtn') as HTMLButtonElement;
+  salvarBtn.addEventListener('click', () => {
+    const valido = addTarefa();
+    if (valido === true) {
+      popUp.remove();
+    }
+  });
+
+  const cancelarBtn = document.getElementById('cancelarBtn') as HTMLButtonElement;
+  cancelarBtn.addEventListener('click', () => {
+    popUp.remove();
+  })
+}
+
+function addTarefa(): boolean {
   const tituloInput = document.getElementById('tituloInput') as HTMLInputElement;
   if (tituloInput.value === "") {
-    return;
+    return false;
   }
   const descricaoInput = document.getElementById('descricaoInput') as HTMLInputElement;
   const novaTarefa = new Tarefa(tituloInput.value, descricaoInput.value);
@@ -29,6 +56,8 @@ function addTarefa(): void {
 
   tituloInput.value = "";
   descricaoInput.value = "";
+
+  return true;
 }
 
 function renderizar(): void {
@@ -36,33 +65,40 @@ function renderizar(): void {
   listaHtml.innerHTML = "";
 
   lista.forEach((Tarefa) => {
-    const li = document.createElement('li');
+    const tarefaBox = document.createElement('div');
 
     const titulo = document.createElement('div');
     titulo.textContent = `${Tarefa.titulo}`
-    li.appendChild(titulo);
+    tarefaBox.appendChild(titulo);
 
     const descricao = document.createElement('div');
     descricao.textContent = `${Tarefa.descricao}`
-    li.appendChild(descricao);
+    tarefaBox.appendChild(descricao);
 
     const dataCriacao = document.createElement('div');
-    dataCriacao.textContent = `${Tarefa.dataCriacao}`
-    li.appendChild(dataCriacao);
+    const dataFormatada = Tarefa.dataCriacao.toLocaleString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    dataCriacao.textContent = dataFormatada;
+    tarefaBox.appendChild(dataCriacao);
     
     const editarTarefaBtn = document.createElement('button');
     editarTarefaBtn.textContent = "Editar";
     editarTarefaBtn.addEventListener('click', editarTarefa);
-    li.appendChild(editarTarefaBtn);
+    tarefaBox.appendChild(editarTarefaBtn);
 
     const deletarTarefaBtn = document.createElement('button');
     deletarTarefaBtn.textContent = "Deletar";
     deletarTarefaBtn.addEventListener('click', () => {
       deletarTarefa(Tarefa);
     });
-    li.appendChild(deletarTarefaBtn);
+    tarefaBox.appendChild(deletarTarefaBtn);
 
-    listaHtml.appendChild(li);
+    listaHtml.appendChild(tarefaBox);
   });
 }
 
