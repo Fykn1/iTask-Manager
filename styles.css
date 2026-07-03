@@ -1,0 +1,118 @@
+:root {
+  --body-color: rgb(222, 222, 222);
+  --surface-color: rgb(2, 0, 23);
+  --text-color-prim: white;
+  --text-color-sec: black;
+}
+
+body {
+  background-color: var(--body-color);
+  min-width: 100vw;
+  font-family: Arial, Helvetica, sans-serif;
+  display: grid;
+  grid-template-rows: auto;
+  justify-content: center;
+  margin: 0;
+  cursor: default;
+}
+
+input, button, select, textarea {
+  font: inherit;
+}
+
+h1 {
+  color: var(--surface-color);
+  height: fit-content;
+  font-family: "Geist Pixel", sans-serif;
+  font-size: 4rem;
+  text-decoration: underline;
+  display: table;
+  margin: 0 auto;
+  margin-top: 40px;
+}
+
+#tarefasContainer {
+  margin-top: 8px;
+}
+
+#addTarefaBtn {
+  background-color: var(--surface-color);
+  color: var(--text-color-prim);
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  display: table;
+  margin: 0 auto;
+  padding: 10px;
+  cursor: pointer;
+}
+
+#addTarefaBtn:hover {
+  opacity: .8;
+  transition: .2s;
+}
+
+.popUp {
+  background-color: white;
+  height: fit-content;
+  width: 500px;
+  border: 2px solid var(--surface-color);
+  border-radius: 10px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  position: fixed;
+  top: 17%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+#tituloInput, #descricaoInput {
+  width: 100%;
+  border: 2px solid var(--body-color);
+  border-radius: 4px;
+  font-family: inherit;
+  padding: 6px;
+  box-sizing: border-box;
+  resize: none;
+}
+
+#descricaoInput {
+  height: 100px;
+}
+
+#btnBox {
+  justify-self: end;
+  margin-top: 20px;
+}
+
+#cancelarBtn {
+  background-color: var(--body-color);
+  color: var(--text-color-sec);
+  font-weight: bold;
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+#cancelarBtn:hover {
+  opacity: .8;
+  transition: .2s;
+}
+
+#salvarBtn {
+  background-color: var(--surface-color);
+  color: var(--text-color-prim);
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  cursor: pointer;
+}
+
+#salvarBtn:hover {  
+  opacity: .8;
+  transition: .2s;
+}
