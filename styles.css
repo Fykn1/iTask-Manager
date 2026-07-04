@@ -129,7 +129,7 @@ h1 {
   height: 40px;
   border-radius: 8px;
   display: grid;
-  grid-template-columns: auto 60% auto auto;
+  grid-template-columns: auto 75% auto auto;
   margin-top: 5px;
 }
 
@@ -174,4 +174,39 @@ h1 {
 
 .descricao, .dataCriacao {
   display: none;
+}
+
+.editarTarefaBtn {
+  background-color: var(--surface-color);
+  height: 30px;
+  width: 30px;
+  border: none;
+  border-radius: 4px;
+  display: table;
+  margin: auto 0;
+  justify-self: end;
+  padding: 3px 1px 0 0;
+  cursor: pointer;
+}
+
+.editarTarefaBtn:hover {
+  opacity: .8;
+  transition: .2s;
+}
+
+.deletarTarefaBtn {
+  background-color: var(--surface-color);
+  height: 30px;
+  width: 30px;
+  border: none;
+  border-radius: 4px;
+  display: table;
+  margin: auto;
+  padding: 3px 1px 0 0;
+  cursor: pointer;
+}
+
+.deletarTarefaBtn:hover {
+  opacity: .8;
+  transition: .2s;
 }

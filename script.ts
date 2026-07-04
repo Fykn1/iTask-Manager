@@ -98,13 +98,13 @@ function renderizar(): void {
     
     const editarTarefaBtn = document.createElement('button');
     editarTarefaBtn.classList.add('editarTarefaBtn');
-    editarTarefaBtn.textContent = "Editar";
+    editarTarefaBtn.innerHTML = `<img src="assets/edit-icon.svg" alt="edit-icon">`;
     editarTarefaBtn.addEventListener('click', editarTarefa);
     tarefaBox.appendChild(editarTarefaBtn);
 
     const deletarTarefaBtn = document.createElement('button');
     deletarTarefaBtn.classList.add('deletarTarefaBtn');
-    deletarTarefaBtn.textContent = "Deletar";
+    deletarTarefaBtn.innerHTML = `<img src="assets/delete-icon.svg" alt="delete-icon">`;
     deletarTarefaBtn.addEventListener('click', () => {
       deletarTarefa(Tarefa);
     });
