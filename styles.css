@@ -1,8 +1,8 @@
 :root {
-  --body-color: rgb(222, 222, 222);
-  --surface-color: rgb(2, 0, 23);
-  --text-color-prim: white;
-  --text-color-sec: black;
+  --body-color: hsl(0, 0%, 87%);
+  --surface-color: hsl(245, 100%, 5%);
+  --text-color-prim: hsl(0, 0%, 100%);
+  --text-color-sec: hsl(0, 0%, 0%);
 }
 
 body {
@@ -39,6 +39,7 @@ h1 {
   background-color: var(--surface-color);
   color: var(--text-color-prim);
   width: 100%;
+  font-weight: bold;
   border: none;
   border-radius: 8px;
   display: table;
@@ -70,8 +71,9 @@ h1 {
 }
 
 #tituloInput, #descricaoInput {
+  background-color: hsl(from var(--body-color) h s calc(l + 8));
   width: 100%;
-  border: 2px solid var(--body-color);
+  border: 1px solid var(--surface-color);
   border-radius: 4px;
   font-family: inherit;
   padding: 6px;
@@ -115,4 +117,61 @@ h1 {
 #salvarBtn:hover {  
   opacity: .8;
   transition: .2s;
+}
+
+#listaHtml {
+  background-color: var(--body-color);
+  margin-top: 20px;
+}
+
+.tarefaBox {
+  background-color: var(--text-color-prim);
+  height: 40px;
+  border-radius: 8px;
+  display: grid;
+  grid-template-columns: auto 60% auto auto;
+  margin-top: 5px;
+}
+
+.checkbox {
+  appearance: none;
+  height: 24px;
+  width: 24px;
+  background-color: var(--body-color);
+  border-radius: 50%;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  margin: 0;
+  cursor: pointer;
+}
+
+.checkbox:checked {
+  background-color: var(--surface-color);
+}
+
+.checkbox:checked::after {
+  background-color: transparent;
+  height: 9px;
+  width: 4px;
+  content: "";
+  border: solid var(--text-color-prim);
+  border-width: 0 3.5px 3.5px 0;
+  position: absolute;
+  top: 4.5px;
+  left: 8px;
+  transform: rotate(45deg);
+}
+
+.tarefaBox:has(.checkbox:checked) {
+  background-color: hsl(from var(--body-color) h s calc(l - 20));
+  text-decoration: line-through;
+}
+
+.titulo {
+  align-self: center;
+}
+
+.descricao, .dataCriacao {
+  display: none;
 }

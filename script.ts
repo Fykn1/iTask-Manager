@@ -51,7 +51,7 @@ function addTarefa(): boolean {
   const novaTarefa = new Tarefa(tituloInput.value, descricaoInput.value);
 
   lista.push(novaTarefa);
-  console.log(lista)
+  console.log(lista);
   renderizar();
 
   tituloInput.value = "";
@@ -66,16 +66,26 @@ function renderizar(): void {
 
   lista.forEach((Tarefa) => {
     const tarefaBox = document.createElement('div');
+    tarefaBox.classList.add('tarefaBox');
+
+    const checkbox = document.createElement('input');
+    checkbox.type = 'checkbox';
+    checkbox.classList.add('checkbox');
+    tarefaBox.appendChild(checkbox);
+
 
     const titulo = document.createElement('div');
-    titulo.textContent = `${Tarefa.titulo}`
+    titulo.classList.add('titulo');
+    titulo.textContent = `${Tarefa.titulo}`;
     tarefaBox.appendChild(titulo);
 
     const descricao = document.createElement('div');
-    descricao.textContent = `${Tarefa.descricao}`
+    descricao.classList.add('descricao');
+    descricao.textContent = `${Tarefa.descricao}`;
     tarefaBox.appendChild(descricao);
 
     const dataCriacao = document.createElement('div');
+    dataCriacao.classList.add('dataCriacao');
     const dataFormatada = Tarefa.dataCriacao.toLocaleString('pt-BR', {
       day: '2-digit',
       month: '2-digit',
@@ -87,11 +97,13 @@ function renderizar(): void {
     tarefaBox.appendChild(dataCriacao);
     
     const editarTarefaBtn = document.createElement('button');
+    editarTarefaBtn.classList.add('editarTarefaBtn');
     editarTarefaBtn.textContent = "Editar";
     editarTarefaBtn.addEventListener('click', editarTarefa);
     tarefaBox.appendChild(editarTarefaBtn);
 
     const deletarTarefaBtn = document.createElement('button');
+    deletarTarefaBtn.classList.add('deletarTarefaBtn');
     deletarTarefaBtn.textContent = "Deletar";
     deletarTarefaBtn.addEventListener('click', () => {
       deletarTarefa(Tarefa);
