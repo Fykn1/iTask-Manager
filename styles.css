@@ -141,6 +141,7 @@ h1 {
   border-radius: var(--border-radius);
   display: grid;
   grid-template-columns: max-content 70% max-content max-content max-content;
+  cursor: pointer;
 }
 
 .checkbox {
@@ -178,6 +179,14 @@ h1 {
   text-decoration: line-through;
 }
 
+.tarefaBox:has(.checkbox:checked) + .detalhesBox {
+  background-color: hsl(from var(--body-color) h s calc(l - 20));
+}
+
+.tarefaBox:has(.checkbox:checked) + .detalhesBox > .descricao {
+  text-decoration: line-through;
+}
+
 .titulo {
   width: 100%;
   font-size: large;
@@ -197,7 +206,7 @@ h1 {
   overflow: clip;
 }
 
-.mostrar {
+.mostrarDetalhes {
   height: auto;
 }
 

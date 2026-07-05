@@ -65,10 +65,17 @@ function renderizar(): void {
   lista.forEach((Tarefa) => {
     const tarefaBox = document.createElement('div');
     tarefaBox.classList.add('tarefaBox');
+    tarefaBox.addEventListener('click', () => {
+      detalhesBox.classList.toggle('mostrarDetalhes');
+      abrirDetalhesBtn.classList.toggle('rotate');
+    })
 
     const checkbox = document.createElement('input');
     checkbox.type = 'checkbox';
     checkbox.classList.add('checkbox');
+    checkbox.addEventListener('click', (e) => {
+      e.stopPropagation();
+    })
     tarefaBox.appendChild(checkbox);
 
     const titulo = document.createElement('p');
@@ -79,22 +86,22 @@ function renderizar(): void {
     const abrirDetalhesBtn = document.createElement('button');
     abrirDetalhesBtn.classList.add('abrirDetalhesBtn');
     abrirDetalhesBtn.innerHTML = `<img src="assets/seta-icon.svg" alt="seta-icon">`;
-    abrirDetalhesBtn.addEventListener('click', () => {
-      detalhesBox.classList.toggle('mostrar');
-      abrirDetalhesBtn.classList.toggle('rotate');
-    })
     tarefaBox.appendChild(abrirDetalhesBtn);
     
     const editarTarefaBtn = document.createElement('button');
     editarTarefaBtn.classList.add('editarTarefaBtn');
     editarTarefaBtn.innerHTML = `<img src="assets/edit-icon.svg" alt="edit-icon">`;
-    editarTarefaBtn.addEventListener('click', editarTarefa);
+    editarTarefaBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      editarTarefa();
+    });
     tarefaBox.appendChild(editarTarefaBtn);
 
     const deletarTarefaBtn = document.createElement('button');
     deletarTarefaBtn.classList.add('deletarTarefaBtn');
     deletarTarefaBtn.innerHTML = `<img src="assets/delete-icon.svg" alt="delete-icon">`;
-    deletarTarefaBtn.addEventListener('click', () => {
+    deletarTarefaBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       deletarTarefa(Tarefa);
     });
     tarefaBox.appendChild(deletarTarefaBtn);
