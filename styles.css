@@ -1,0 +1,281 @@
+:root {
+  --body-color: hsl(0, 0%, 87%);
+  --surface-color: hsl(245, 100%, 5%);
+  --text-color-prim: hsl(0, 0%, 100%);
+  --text-color-sec: hsl(0, 0%, 0%);
+  --border-radius: 8px;
+}
+
+body {
+  background-color: var(--body-color);
+  min-width: 100vw;
+  font-family: Arial, Helvetica, sans-serif;
+  display: grid;
+  grid-template-rows: auto;
+  justify-content: center;
+  margin: 0;
+  cursor: default;
+}
+
+input, button, select, textarea {
+  font: inherit;
+}
+
+h1 {
+  color: var(--surface-color);
+  height: fit-content;
+  font-family: "Geist Pixel", sans-serif;
+  font-size: 4rem;
+  text-decoration: underline;
+  display: table;
+  margin: 0 auto;
+  margin-top: 40px;
+}
+
+#bodyContainer {
+  width: 500px;
+  justify-self: center;
+  margin-top: 10px;
+}
+
+#addTarefaBtn {
+  background-color: var(--surface-color);
+  color: var(--text-color-prim);
+  width: 100%;
+  font-weight: bold;
+  border: none;
+  border-radius: var(--border-radius);
+  display: table;
+  margin: 0 auto;
+  padding: 10px;
+  cursor: pointer;
+}
+
+#addTarefaBtn:hover {
+  opacity: .8;
+  transition: .2s;
+}
+
+.popUp {
+  background-color: white;
+  height: fit-content;
+  width: 500px;
+  border: 2px solid var(--surface-color);
+  border-radius: 10px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 6px;
+  position: fixed;
+  top: 17%;
+  left: 50%;
+  transform: translate(-50%, 0);
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+#tituloInput, #descricaoInput, #novoTituloInout, #novaDescricaoInput {
+  background-color: hsl(from var(--body-color) h s calc(l + 8));
+  width: 100%;
+  border: 1px solid var(--surface-color);
+  border-radius: 4px;
+  font-family: inherit;
+  padding: 6px;
+  box-sizing: border-box;
+  resize: none;
+}
+
+#descricaoInput, #novaDescricaoInput {
+  height: 100px;
+}
+
+.btnBox {
+  justify-self: end;
+  margin-top: 20px;
+}
+
+.cancelarBtn {
+  background-color: var(--body-color);
+  color: var(--text-color-sec);
+  font-weight: bold;
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 8px;
+  cursor: pointer;
+}
+
+.cancelarBtn:hover {
+  opacity: .8;
+  transition: .2s;
+}
+
+.salvarBtn {
+  background-color: var(--surface-color);
+  color: var(--text-color-prim);
+  border: none;
+  border-radius: var(--border-radius);
+  padding: 8px;
+  cursor: pointer;
+}
+
+.salvarBtn:hover {  
+  opacity: .8;
+  transition: .2s;
+}
+
+#listaHtml {
+  background-color: var(--body-color);
+  margin-top: 20px;
+}
+
+.tarefaContainer {
+  display: grid;
+  grid-template-rows: max-content max-content;
+  margin-top: 5px;
+}
+
+.tarefaBox {
+  background-color: var(--text-color-prim);
+  height: 40px;
+  width: auto;
+  border: 0;
+  border-radius: var(--border-radius);
+  display: grid;
+  grid-template-columns: max-content 70% max-content max-content max-content;
+  cursor: pointer;
+}
+
+.checkbox {
+  appearance: none;
+  height: 24px;
+  width: 24px;
+  background-color: var(--body-color);
+  border-radius: 50%;
+  align-self: center;
+  justify-self: center;
+  position: relative;
+  margin: 0 8px;
+  cursor: pointer;
+}
+
+.checkbox:checked {
+  background-color: var(--surface-color);
+}
+
+.checkbox:checked::after {
+  background-color: transparent;
+  height: 9px;
+  width: 4px;
+  content: "";
+  border: solid var(--text-color-prim);
+  border-width: 0 3.5px 3.5px 0;
+  position: absolute;
+  top: 4.5px;
+  left: 8px;
+  transform: rotate(45deg);
+}
+
+.tarefaBox:has(.checkbox:checked) {
+  background-color: hsl(from var(--body-color) h s calc(l - 20));
+  text-decoration: line-through;
+}
+
+.tarefaBox:has(.checkbox:checked) + .detalhesBox {
+  background-color: hsl(from var(--body-color) h s calc(l - 20));
+}
+
+.tarefaBox:has(.checkbox:checked) + .detalhesBox > .descricao {
+  text-decoration: line-through;
+}
+
+.titulo {
+  width: 100%;
+  font-size: large;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  align-self: center;
+}
+
+.detalhesBox {
+  background-color: var(--text-color-prim);
+  height: 0;
+  width: 100%;
+  border-radius: var(--border-radius);
+  margin-top: 2px;
+  interpolate-size: allow-keywords;
+  transition: height .5s ease;
+  overflow: clip;
+}
+
+.mostrarDetalhes {
+  height: auto;
+}
+
+.descricao {
+  margin: 10px 10px 0 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: break-all;
+} 
+
+.dataCriacao {
+  font-weight: bold;
+  text-align: end;
+  justify-self: end;
+  margin: 8px 10px 12px 0;
+}
+
+.abrirDetalhesBtn {
+  background-color: transparent;
+  height: 30px;
+  width: 30px;
+  border: none;
+  border-radius: 4px;
+  display: table;
+  margin: auto;
+  margin-right: 6px;
+  padding: 3px 1px 0 0;
+  transform: rotate(0deg);
+  transition: .2s;
+  cursor: pointer;
+}
+
+.abrirDetalhesBtn.rotate {
+  transform: rotate(180deg);
+}
+
+.editarTarefaBtn {
+  background-color: var(--surface-color);
+  height: 30px;
+  width: 30px;
+  border: none;
+  border-radius: 4px;
+  display: table;
+  margin: auto;
+  margin-right: 5px;
+  justify-self: end;
+  padding: 3px 1px 0 0;
+  cursor: pointer;
+}
+
+.editarTarefaBtn:hover {
+  opacity: .8;
+  transition: .2s;
+}
+
+.deletarTarefaBtn {
+  background-color: var(--surface-color);
+  height: 30px;
+  width: 30px;
+  border: none;
+  border-radius: 4px;
+  display: table;
+  margin: auto;
+  margin-right: 5px;
+  padding: 3px 1px 0 0;
+  cursor: pointer;
+}
+
+.deletarTarefaBtn:hover {
+  opacity: .8;
+  transition: .2s;
+}
