@@ -3,6 +3,7 @@
   --surface-color: hsl(245, 100%, 5%);
   --text-color-prim: hsl(0, 0%, 100%);
   --text-color-sec: hsl(0, 0%, 0%);
+  --border-radius: 8px;
 }
 
 body {
@@ -31,7 +32,9 @@ h1 {
   margin-top: 40px;
 }
 
-#tarefasContainer {
+#bodyContainer {
+  width: 500px;
+  justify-self: center;
   margin-top: 8px;
 }
 
@@ -41,7 +44,7 @@ h1 {
   width: 100%;
   font-weight: bold;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--border-radius);
   display: table;
   margin: 0 auto;
   padding: 10px;
@@ -95,7 +98,7 @@ h1 {
   color: var(--text-color-sec);
   font-weight: bold;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--border-radius);
   padding: 8px;
   cursor: pointer;
 }
@@ -109,7 +112,7 @@ h1 {
   background-color: var(--surface-color);
   color: var(--text-color-prim);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--border-radius);
   padding: 8px;
   cursor: pointer;
 }
@@ -124,13 +127,20 @@ h1 {
   margin-top: 20px;
 }
 
+.tarefaContainer {
+  display: grid;
+  grid-template-rows: max-content max-content;
+  margin-top: 5px;
+}
+
 .tarefaBox {
   background-color: var(--text-color-prim);
   height: 40px;
-  border-radius: 8px;
+  width: auto;
+  border: 0;
+  border-radius: var(--border-radius);
   display: grid;
-  grid-template-columns: auto 75% auto auto;
-  margin-top: 5px;
+  grid-template-columns: max-content 70% max-content max-content max-content;
 }
 
 .checkbox {
@@ -142,7 +152,7 @@ h1 {
   align-self: center;
   justify-self: center;
   position: relative;
-  margin: 0;
+  margin: 0 8px;
   cursor: pointer;
 }
 
@@ -169,11 +179,59 @@ h1 {
 }
 
 .titulo {
+  width: 100%;
+  font-size: large;
+  overflow: hidden;
+  text-overflow: ellipsis;
   align-self: center;
 }
 
-.descricao, .dataCriacao {
-  display: none;
+.detalhesBox {
+  background-color: var(--text-color-prim);
+  height: 0;
+  width: 100%;
+  border-radius: var(--border-radius);
+  margin-top: 2px;
+  interpolate-size: allow-keywords;
+  transition: height .5s ease;
+  overflow: clip;
+}
+
+.mostrar {
+  height: auto;
+}
+
+.descricao {
+  margin: 10px 10px 0 12px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  word-break: break-all;
+} 
+
+.dataCriacao {
+  font-weight: bold;
+  text-align: end;
+  justify-self: end;
+  margin: 8px 10px 12px 0;
+}
+
+.abrirDetalhesBtn {
+  background-color: transparent;
+  height: 30px;
+  width: 30px;
+  border: none;
+  border-radius: 4px;
+  display: table;
+  margin: auto;
+  margin-right: 6px;
+  padding: 3px 1px 0 0;
+  transform: rotate(0deg);
+  transition: .2s;
+  cursor: pointer;
+}
+
+.abrirDetalhesBtn.rotate {
+  transform: rotate(180deg);
 }
 
 .editarTarefaBtn {
@@ -183,7 +241,8 @@ h1 {
   border: none;
   border-radius: 4px;
   display: table;
-  margin: auto 0;
+  margin: auto;
+  margin-right: 5px;
   justify-self: end;
   padding: 3px 1px 0 0;
   cursor: pointer;
@@ -202,6 +261,7 @@ h1 {
   border-radius: 4px;
   display: table;
   margin: auto;
+  margin-right: 5px;
   padding: 3px 1px 0 0;
   cursor: pointer;
 }

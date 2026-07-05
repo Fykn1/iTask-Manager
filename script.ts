@@ -11,8 +11,6 @@ class Tarefa {
 }
 const lista: Tarefa[] = [];
 
-const tarefasContainer = document.getElementById('tarefasContainer') as HTMLDivElement;
-
 const addTarefaBtn = document.getElementById('addTarefaBtn') as HTMLButtonElement;
 addTarefaBtn.addEventListener('click', popUpAddTarefa);
 
@@ -73,28 +71,19 @@ function renderizar(): void {
     checkbox.classList.add('checkbox');
     tarefaBox.appendChild(checkbox);
 
-
-    const titulo = document.createElement('div');
+    const titulo = document.createElement('p');
     titulo.classList.add('titulo');
     titulo.textContent = `${Tarefa.titulo}`;
     tarefaBox.appendChild(titulo);
 
-    const descricao = document.createElement('div');
-    descricao.classList.add('descricao');
-    descricao.textContent = `${Tarefa.descricao}`;
-    tarefaBox.appendChild(descricao);
-
-    const dataCriacao = document.createElement('div');
-    dataCriacao.classList.add('dataCriacao');
-    const dataFormatada = Tarefa.dataCriacao.toLocaleString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit'
-    });
-    dataCriacao.textContent = dataFormatada;
-    tarefaBox.appendChild(dataCriacao);
+    const abrirDetalhesBtn = document.createElement('button');
+    abrirDetalhesBtn.classList.add('abrirDetalhesBtn');
+    abrirDetalhesBtn.innerHTML = `<img src="assets/seta-icon.svg" alt="seta-icon">`;
+    abrirDetalhesBtn.addEventListener('click', () => {
+      detalhesBox.classList.toggle('mostrar');
+      abrirDetalhesBtn.classList.toggle('rotate');
+    })
+    tarefaBox.appendChild(abrirDetalhesBtn);
     
     const editarTarefaBtn = document.createElement('button');
     editarTarefaBtn.classList.add('editarTarefaBtn');
@@ -110,7 +99,32 @@ function renderizar(): void {
     });
     tarefaBox.appendChild(deletarTarefaBtn);
 
-    listaHtml.appendChild(tarefaBox);
+    const descricao = document.createElement('p');
+    descricao.classList.add('descricao');
+    descricao.textContent = `${Tarefa.descricao}`;
+
+    const dataCriacao = document.createElement('p');
+    dataCriacao.classList.add('dataCriacao');
+    const dataFormatada = Tarefa.dataCriacao.toLocaleString('pt-BR', {
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+    dataCriacao.textContent = dataFormatada;
+
+    const detalhesBox = document.createElement('div');
+    detalhesBox.classList.add('detalhesBox');
+    detalhesBox.appendChild(descricao);
+    detalhesBox.appendChild(dataCriacao);
+
+    const tarefaContainer = document.createElement('div');
+    tarefaContainer.classList.add('tarefaContainer');
+    tarefaContainer.appendChild(tarefaBox);
+    tarefaContainer.appendChild(detalhesBox);
+
+    listaHtml.appendChild(tarefaContainer);
   });
 }
 
