@@ -35,7 +35,7 @@ h1 {
 #bodyContainer {
   width: 500px;
   justify-self: center;
-  margin-top: 8px;
+  margin-top: 10px;
 }
 
 #addTarefaBtn {
@@ -73,7 +73,7 @@ h1 {
   box-sizing: border-box;
 }
 
-#tituloInput, #descricaoInput {
+#tituloInput, #descricaoInput, #novoTituloInout, #novaDescricaoInput {
   background-color: hsl(from var(--body-color) h s calc(l + 8));
   width: 100%;
   border: 1px solid var(--surface-color);
@@ -84,16 +84,16 @@ h1 {
   resize: none;
 }
 
-#descricaoInput {
+#descricaoInput, #novaDescricaoInput {
   height: 100px;
 }
 
-#btnBox {
+.btnBox {
   justify-self: end;
   margin-top: 20px;
 }
 
-#cancelarBtn {
+.cancelarBtn {
   background-color: var(--body-color);
   color: var(--text-color-sec);
   font-weight: bold;
@@ -103,12 +103,12 @@ h1 {
   cursor: pointer;
 }
 
-#cancelarBtn:hover {
+.cancelarBtn:hover {
   opacity: .8;
   transition: .2s;
 }
 
-#salvarBtn {
+.salvarBtn {
   background-color: var(--surface-color);
   color: var(--text-color-prim);
   border: none;
@@ -117,7 +117,7 @@ h1 {
   cursor: pointer;
 }
 
-#salvarBtn:hover {  
+.salvarBtn:hover {  
   opacity: .8;
   transition: .2s;
 }

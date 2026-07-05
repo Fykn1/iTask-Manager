@@ -15,28 +15,28 @@ const addTarefaBtn = document.getElementById('addTarefaBtn') as HTMLButtonElemen
 addTarefaBtn.addEventListener('click', popUpAddTarefa);
 
 function popUpAddTarefa(): void {
-  const popUp = document.createElement('div');
-  popUp.classList.add('popUp')
-  popUp.innerHTML = `
+  const popUpAdd = document.createElement('div');
+  popUpAdd.classList.add('popUp')
+  popUpAdd.innerHTML = `
     <input id="tituloInput" placeholder="Tarefa">
     <textarea id="descricaoInput" placeholder="Descrição (opcional)"></textarea>
-    <div id="btnBox">
-      <button id="cancelarBtn">Cancelar</button>
-      <button id="salvarBtn">Salvar</button>
+    <div class="btnBox">
+      <button class="cancelarBtn">Cancelar</button>
+      <button class="salvarBtn">Salvar</button>
     </div>`;
-  document.body.appendChild(popUp);
+  document.body.appendChild(popUpAdd);
 
-  const salvarBtn = document.getElementById('salvarBtn') as HTMLButtonElement;
+  const salvarBtn = document.querySelector('.salvarBtn') as HTMLButtonElement;
   salvarBtn.addEventListener('click', () => {
     const valido = addTarefa();
     if (valido === true) {
-      popUp.remove();
+      popUpAdd.remove();
     }
   });
 
-  const cancelarBtn = document.getElementById('cancelarBtn') as HTMLButtonElement;
+  const cancelarBtn = document.querySelector('.cancelarBtn') as HTMLButtonElement;
   cancelarBtn.addEventListener('click', () => {
-    popUp.remove();
+    popUpAdd.remove();
   })
 }
 
@@ -93,7 +93,7 @@ function renderizar(): void {
     editarTarefaBtn.innerHTML = `<img src="assets/edit-icon.svg" alt="edit-icon">`;
     editarTarefaBtn.addEventListener('click', (e) => {
       e.stopPropagation();
-      editarTarefa();
+      editarTarefa(titulo, descricao);
     });
     tarefaBox.appendChild(editarTarefaBtn);
 
@@ -135,8 +135,39 @@ function renderizar(): void {
   });
 }
 
-function editarTarefa(): void {
+function editarTarefa(titulo: HTMLParagraphElement, descricao: HTMLParagraphElement): void {
+  let antigoTitulo = titulo.textContent;
+  let antigaDescricao = descricao.textContent;
+  
+  const popUpEdit = document.createElement('div');
+  popUpEdit.classList.add('popUp')
+  popUpEdit.innerHTML = `
+    <input id="novoTituloInput" placeholder="${antigoTitulo}">
+    <textarea id="novaDescricaoInput" placeholder="${antigaDescricao}"></textarea>
+    <div class="btnBox">
+      <button class="cancelarBtn">Cancelar</button>
+      <button class="salvarBtn">Salvar</button>
+    </div>`;
+  document.body.appendChild(popUpEdit);
 
+  const salvarBtn = document.querySelector('.salvarBtn') as HTMLButtonElement;
+  salvarBtn.addEventListener('click', () => {
+    const novoTituloInput = document.getElementById('novoTituloInput') as HTMLInputElement;
+    const novaDescricaoInput = document.getElementById('novaDescricaoInput') as HTMLInputElement;
+
+    if (novoTituloInput.value === "") {
+      return;
+    }
+
+    titulo.textContent = novoTituloInput.value;
+    descricao.textContent = novaDescricaoInput.value;
+    popUpEdit.remove();
+  });
+
+  const cancelarBtn = document.querySelector('.cancelarBtn') as HTMLButtonElement;
+  cancelarBtn.addEventListener('click', () => {
+    popUpEdit.remove();
+  })
 }
 
 function deletarTarefa(tarefaADeletar: Tarefa): void {
